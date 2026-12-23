@@ -10,7 +10,7 @@
 
 html {
   font-size: 62.5%;
-  font-family: "urbanist";
+  font-family: "Urbanist", system-ui, "Segoe UI", sans-serif;
 }
 
 body {
@@ -86,15 +86,15 @@ button {
 }
 
 .grid-two-cols {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .grid-three-cols {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .grid-four-cols {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 /* Layout  */
@@ -217,7 +217,7 @@ nav ul {
 
 .gradient-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3.2rem;
 }
 
@@ -549,13 +549,13 @@ contact us Page ends here
 
 @media screen and (max-width: 1320px) {
   .grid-four-cols {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media screen and (max-width: 980px) {
   .grid-four-cols {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -563,7 +563,7 @@ contact us Page ends here
   .grid-four-cols,
   .grid-three-cols,
   .grid-two-cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .grid--cols {
@@ -597,4 +597,169 @@ contact us Page ends here
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+/* ----------------
+links that look like buttons
+--------------------- */
+.btn-link {
+  display: inline-flex;
+  gap: 1.2rem;
+  align-items: center;
+  margin-top: 1.6rem;
+  padding: 0.8rem 2.4rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.4);
+  border-radius: 1.5rem;
+  background: #202020;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s ease-in-out;
+
+  &:hover {
+    background: #3a4ed5;
+    color: #fff;
+  }
+}
+
+nav a.active {
+  color: #7f95ff !important;
+}
+
+button[aria-pressed="true"] {
+  background: #3a4ed5;
+}
+
+.border-link,
+.form-note a {
+  color: #7f95ff;
+}
+
+.form-note {
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.country-count {
+  margin-bottom: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.country-card .card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.country-section img {
+  object-fit: cover;
+  border-radius: 0.8rem;
+}
+
+.message-section {
+  min-height: 50vh;
+  padding: 9.6rem 2.4rem;
+  text-align: center;
+}
+
+.section-searchFilter input {
+  padding: 0.8rem 1.6rem;
+  border-radius: 1.5rem;
+}
+
+/* keeps the content away from the screen edges and stops side scrolling */
+@media screen and (max-width: 1240px) {
+  .country-section,
+  .section-about,
+  .section-contact,
+  .country-details-card,
+  .footer-section .container {
+    padding-inline: 2.4rem;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .navbar-grid {
+    grid-template-columns: 1fr auto;
+    padding: 0 1.6rem;
+  }
+
+  .hero-section .container {
+    margin: 2.4rem auto;
+    gap: 3.2rem;
+  }
+
+  .heading-xl {
+    font-size: 4rem;
+  }
+
+  .container-card {
+    padding: 2.8rem;
+  }
+
+  .section-searchFilter {
+    flex-wrap: wrap;
+    gap: 1.2rem;
+
+    & > div:first-child,
+    & input {
+      width: 100%;
+    }
+
+    & button {
+      margin-top: 0;
+    }
+  }
+
+  .country-details-card .grid {
+    gap: 2.4rem;
+  }
+
+  .country-details-card .card-title {
+    line-height: 1.25;
+  }
+
+  .copyright-area .grid {
+    gap: 1.6rem;
+    text-align: center;
+  }
+
+  .footer-menu ul {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .menu-mobile {
+    z-index: 10;
+  }
+}
+
+header a,
+.footer-section a {
+  text-decoration: none;
+}
+
+.footer-contact-text p {
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 998px) {
+  .footer-section .grid-three-cols,
+  .footer-section .grid-two-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-menu ul {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .footer-menu li {
+    margin: 0 2rem 0 0;
+  }
+
+  .copyright-area .grid {
+    gap: 1.6rem;
+    text-align: left;
+  }
 }
