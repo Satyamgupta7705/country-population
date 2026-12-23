@@ -19,7 +19,10 @@ export const Headers = () => {
             </NavLink>
           </div>
 
-          <nav className={show ? "menu-mobile" : "menu-web"}>
+          <nav
+            className={show ? "menu-mobile" : "menu-web"}
+            onClick={() => setShow(false)}
+          >
             <ul>
               <li>
                 <NavLink to="/">Home</NavLink>
@@ -37,7 +40,11 @@ export const Headers = () => {
           </nav>
 
           <div className="ham-menu">
-            <button onClick={handleButtonToggle}>
+            <button
+              onClick={handleButtonToggle}
+              aria-label="Toggle menu"
+              aria-expanded={show}
+            >
               <GiHamburgerMenu />
             </button>
           </div>

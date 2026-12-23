@@ -34,10 +34,10 @@ export const Footers = () => {
           <div className="grid grid-two-cols">
             <div className="copyright-text">
               <p>
-                Copyright &copy; 2026, All Right Reserved
-                <NavLink to target="_blank">
+                Copyright &copy; 2026, All Rights Reserved
+                <a href="https://github.com/satyamgupta77" target="_blank" rel="noreferrer">
                   Satyam Gupta
-                </NavLink>
+                </a>
               </p>
             </div>
 
@@ -48,20 +48,14 @@ export const Footers = () => {
                 </li>
 
                 <li>
-                  <NavLink
-                    to="https://www.instagram.com/soft_heart_satyam/"
-                    target="_blank"
-                  >
+                  <a href="https://www.instagram.com/soft_heart_satyam/" target="_blank" rel="noreferrer">
                     Social
-                  </NavLink>
+                  </a>
                 </li>
                 <li>
-                  <NavLink
-                    to="https://github.com/Satyamgupta7705/country-population"
-                    target="_blank"
-                  >
+                  <a href="https://github.com/satyamgupta77/country-population" target="_blank" rel="noreferrer">
                     Source Code
-                  </NavLink>
+                  </a>
                 </li>
                 <li>
                   <NavLink to="/contact">Contact</NavLink>

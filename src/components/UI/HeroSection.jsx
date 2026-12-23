@@ -1,4 +1,5 @@
 import { FaLongArrowAltRight } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 
 export const HeroSection = () => {
   return (
@@ -12,14 +13,14 @@ export const HeroSection = () => {
             Discover the history, culture, and beauty of every nation. Sort,
             search, and filter through countries to find the details you need.
           </p>
-          <button className="btn btn-darken btn-inline bg-white-box">
+          <NavLink to="/country" className="btn-link">
             Start Exploring <FaLongArrowAltRight />
-          </button>
+          </NavLink>
         </div>
         <div className="hero-image">
           <img
             src="/images/world.png"
-            alt="world is beauty"
+            alt="Illustration of the world"
             className="banner-image"
           />
         </div>

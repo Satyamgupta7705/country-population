@@ -3,56 +3,44 @@ export const SearchFilter = ({
   setSearch,
   filter,
   setFilter,
-  countries,
-  setCountries,
+  sort,
+  setSort,
 }) => {
-  const handleInputChange = (event) => {
-    event.preventDefault();
-    setSearch(event.target.value);
-  };
-
-  const handleSelectChange = (event) => {
-    event.preventDefault();
-    setFilter(event.target.value);
-  };
-
-  const sortCountries = (value) => {
-    const sortCountry = [...countries].sort((a, b) => {
-      return value === "asc"
-        ? a.name.common.localeCompare(b.name.common)
-        : b.name.common.localeCompare(a.name.common);
-    });
-    setCountries(sortCountry);
-  };
-
   return (
     <section className="section-searchFilter container">
       <div>
         <input
-          type="text"
+          type="search"
           placeholder="search"
+          aria-label="Search a country by name"
           value={search}
-          onChange={handleInputChange}
+          onChange={(event) => setSearch(event.target.value)}
         />
       </div>
 
       <div>
-        <button onClick={() => sortCountries("asc")}>Asc</button>
+        <button aria-pressed={sort === "asc"} onClick={() => setSort("asc")}>
+          Asc
+        </button>
       </div>
 
       <div>
-        <button onClick={() => sortCountries("des")}>Desc</button>
+        <button aria-pressed={sort === "desc"} onClick={() => setSort("desc")}>
+          Desc
+        </button>
       </div>
 
       <div>
         <select
           className="select-section"
+          aria-label="Filter by region"
           value={filter}
-          onChange={handleSelectChange}
+          onChange={(event) => setFilter(event.target.value)}
         >
           <option value="all">All</option>
           <option value="Africa">Africa</option>
           <option value="Americas">Americas</option>
+          <option value="Antarctic">Antarctic</option>
           <option value="Asia">Asia</option>
           <option value="Europe">Europe</option>
           <option value="Oceania">Oceania</option>
@@ -60,4 +48,4 @@ export const SearchFilter = ({
       </div>
     </section>
   );
-}; 
+};
