@@ -1,32 +1,35 @@
 import { NavLink } from "react-router-dom";
+import { formatPopulation } from "../../api/postApi";
 
 export const CountryCard = ({ country }) => {
   const { flags, name, population, region, capital } = country;
   return (
-    <li className="country-card  card ">
+    <li className="country-card card">
       <div className="container-card bg-white-box">
-        <img src={flags.svg} alt={flags.alt} />
+        <img src={flags.svg} alt={flags.alt} loading="lazy" />
 
         <div className="countryInfo">
-          <p className="card-title">
-            {name.common.length > 10
-              ? name.common.slice(0, 10) + "..."
-              : name.common}
+          <p className="card-title" title={name.common}>
+            {name.common}
           </p>
           <p>
-            <span className="card-description">Population:</span>
-            {population.toLocaleString()}
+            <span className="card-description">Population: </span>
+            {formatPopulation(population)}
           </p>
           <p>
-            <span className="card-description">Region:</span> {region}
+            <span className="card-description">Region: </span>
+            {region}
           </p>
           <p>
-            <span className="card-description">Capital:</span>
-            {capital[0]}
+            <span className="card-description">Capital: </span>
+            {capital.join(", ") || "None"}
           </p>
 
-          <NavLink to={`/country/${name.common}`}>
-            <button>Read More</button>
+          <NavLink
+            className="btn-link"
+            to={`/country/${encodeURIComponent(name.common)}`}
+          >
+            Read More
           </NavLink>
         </div>
       </div>
