@@ -1,17 +1,22 @@
-import axios from "axios";
+import countries from "./countries.json";
 
-const api = axios.create({
-  baseURL: "https://restcountries.com/v3.1",
-});
+// The REST Countries API now needs a private key, so the data is kept inside
+// the project. The site works without any key and cannot break if an API does.
 
-// HTTP GET METHOD
-export const getCountryData = () => {
-  return api.get("/all?fields=name,population,region,capital,flags");
-};
+// all countries, sorted by name
+export const getCountryData = () => countries;
 
-// HTTP GET METHOD fro the indvi. country name
-export const getCountryIndData = (name) => {
-  return api.get(
-    `/name/${name}?fullText=true&fields=name,population,region,subregion,capital,tld,currencies,languages,borders,flags`
+// one country, found by its common name (the name used in the URL)
+export const getCountryIndData = (name = "") =>
+  countries.find(
+    (country) => country.name.common.toLowerCase() === name.toLowerCase()
   );
-};
+
+// turns the codes of the neighbouring countries into names
+export const getBorderNames = (codes = []) =>
+  countries
+    .filter((country) => codes.includes(country.code))
+    .map((country) => country.name.common);
+
+export const formatPopulation = (population) =>
+  population === null ? "Not available" : population.toLocaleString("en-US");
