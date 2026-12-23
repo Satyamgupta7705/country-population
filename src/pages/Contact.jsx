@@ -1,8 +1,17 @@
+const EMAIL = "forsatyam2018@gmail.com";
+
 export const Contact = () => {
-  const handleFormSubmit = (formData) => {
-    // console.log(formData.entries());
-    const formInputData = Object.fromEntries(formData.entries());
-    console.log(formInputData);
+  // opens the visitor's own mail app with the message filled in
+  const handleFormSubmit = (event) => {
+    event.preventDefault();
+    const { username, email, message } = Object.fromEntries(
+      new FormData(event.currentTarget)
+    );
+    const subject = encodeURIComponent(`WorldAtlas message from ${username}`);
+    const body = encodeURIComponent(
+      `${message}\n\nName: ${username}\nEmail: ${email}`
+    );
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -10,37 +19,41 @@ export const Contact = () => {
       <h2 className="container-title">Contact Us</h2>
 
       <div className="contact-wrapper container">
-        <form action={handleFormSubmit}>
+        <form onSubmit={handleFormSubmit}>
           <input
             type="text"
             className="form-control"
-            placeholder="enter your name"
+            placeholder="Enter your name"
+            aria-label="Your name"
             name="username"
             required
-            autoComplete="off"
+            autoComplete="name"
           />
 
           <input
             type="email"
             className="form-control"
-            placeholder="Enter you email"
+            placeholder="Enter your email"
+            aria-label="Your email"
             name="email"
             required
-            autoComplete="off"
+            autoComplete="email"
           />
 
           <textarea
             className="form-control"
             rows="10"
             placeholder="Enter your message"
+            aria-label="Your message"
             name="message"
             required
-            autoComplete="off"
           ></textarea>
 
-          <button type="submit" value="send">
-            Send
-          </button>
+          <button type="submit">Send</button>
+          <p className="form-note">
+            Send opens your mail app. You can also write to{" "}
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </p>
         </form>
       </div>
     </section>

@@ -2,15 +2,16 @@ import { NavLink, useRouteError } from "react-router-dom";
 
 export const ErrorPage = () => {
   const error = useRouteError();
-  console.log(error);
+  const isNotFound = error?.status === 404;
 
   return (
-    <div>
-      <h1>Oops! An error occurred.</h1>
-      {error && <p>{error.data}</p>}
-      <NavLink to="/">
-        <button> Go Home </button>
+    <section className="message-section container">
+      <h1 className="container-title">
+        {isNotFound ? "This page does not exist" : "Something went wrong"}
+      </h1>
+      <NavLink to="/" className="btn-link">
+        Go Home
       </NavLink>
-    </div>
+    </section>
   );
 };
